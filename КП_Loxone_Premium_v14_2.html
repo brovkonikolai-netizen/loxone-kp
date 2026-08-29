@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loxone Premium — Коммерческое предложение</title>
+    <meta property="og:title" content="Loxone Premium — Коммерческое предложение">
+    <meta property="og:description" content="Полная интеграция систем автоматизации для комфорта, безопасности и энергоэффективности. Уровни: БАЗА от 1.65M ₽, КОМФОРТ от 2.45M ₽, ПРЕМИУМ от 3.9M ₽. Истра, Красногорск.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ymtexhome.ru/kp">
+    <meta property="og:image" content="https://ymtexhome.ru/og-kp.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Loxone Premium — Коммерческое предложение">
+    <meta name="twitter:description" content="Полная интеграция систем автоматизации. Уровни: БАЗА / КОМФОРТ / ПРЕМИУМ. Истра, Красногорск.">
+    <meta name="twitter:image" content="https://ymtexhome.ru/og-kp.jpg">
+    <meta name="description" content="Коммерческое предложение на систему умного дома Loxone Premium. Освещение, климат, безопасность, мультирум. Истра, Красногорск.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@400;500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-deep: #06060A; --accent: #C8A97E; --accent-glow: rgba(200,169,126,0.25);
+            --accent-soft: rgba(200,169,126,0.1); --text-primary: #F2EDE6;
+            --text-secondary: #9A9AA8; --text-muted: #5A5A6A;
+            --border: rgba(200,169,126,0.12); --border-hover: rgba(200,169,126,0.35);
+            --glass: rgba(255,255,255,0.025); --glass-strong: rgba(20,20,32,0.7);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-deep); color: var(--text-primary); overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
+        .noise-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-repeat: repeat; background-size: 256px 256px; }
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--accent), #E8D4B0); z-index: 10000; width: 0%; transition: width 0.1s linear; box-shadow: 0 0 10px var(--accent-glow); }
+        .pdf-button { position: fixed; bottom: 30px; right: 30px; z-index: 9998; background: linear-gradient(135deg, var(--accent) 0%, #B8986E 100%); color: var(--bg-deep); font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 14px 24px; border-radius: 50px; border: none; cursor: pointer; box-shadow: 0 8px 30px rgba(200,169,126,0.3); transition: all 0.4s cubic-bezier(0.23,1,0.32,1); display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .pdf-button:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 15px 40px rgba(200,169,126,0.5); letter-spacing: 4px; }
+        .pdf-button svg { width: 16px; height: 16px; fill: currentColor; }
+        @media (max-width: 640px) { .pdf-button { bottom: 20px; right: 20px; padding: 12px 18px; font-size: 10px; } }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .particle { position: absolute; width: 2px; height: 2px; background: var(--accent); border-radius: 50%; opacity: 0; animation: float-particle linear infinite; }
+        @keyframes float-particle { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 0.5; } 90% { opacity: 0.5; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
+        .glow-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; opacity: 0.12; animation: orb-drift 25s ease-in-out infinite alternate; }
+        .glow-orb-1 { width: 600px; height: 600px; background: var(--accent); top: -15%; left: -10%; }
+        .glow-orb-2 { width: 500px; height: 500px; background: #3D3560; bottom: -15%; right: -10%; animation-delay: -12s; }
+        .glow-orb-3 { width: 400px; height: 400px; background: #2A4A3A; top: 50%; left: 40%; animation-delay: -6s; }
+        @keyframes orb-drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(60px,-40px) scale(1.15); } }
+        .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 100px 0; position: relative; }
+        .section-reveal { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.23,1,0.32,1); }
+        .section-reveal.revealed { opacity: 1; transform: translateY(0); }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 24px 80px; position: relative; }
+        .hero-label { font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 10px; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; opacity: 0; animation: fade-in-up 1s ease 0.5s forwards; }
+        .hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(42px, 8vw, 90px); font-weight: 400; font-style: italic; line-height: 1.05; margin-bottom: 24px; opacity: 0; animation: fade-in-up 1.2s ease 0.8s forwards; }
+        .hero h1 .accent-line { display: block; font-family: 'Oswald', sans-serif; font-style: normal; font-size: clamp(28px, 5vw, 56px); font-weight: 700; letter-spacing: 6px; text-transform: uppercase; margin-top: 12px; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-size: 16px; font-weight: 300; color: var(--text-secondary); letter-spacing: 1px; max-width: 520px; line-height: 1.7; opacity: 0; animation: fade-in-up 1s ease 1.2s forwards; }
+        .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); opacity: 0; animation: fade-in-up 1s ease 2s forwards; }
+        .hero-scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--accent), transparent); margin: 0 auto 12px; animation: scroll-pulse 2s ease-in-out infinite; }
+        .hero-scroll-text { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); }
+        @keyframes scroll-pulse { 0%,100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.2); } }
+        .object-bar { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; margin: 0 auto 80px; max-width: 900px; background: var(--glass-strong); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(20px); overflow: hidden; opacity: 0; animation: fade-in-up 1s ease 1.5s forwards; }
+        .object-bar-item { flex: 1; min-width: 160px; padding: 24px 20px; text-align: center; border-right: 1px solid var(--border); transition: all 0.4s ease; position: relative; }
+        .object-bar-item:last-child { border-right: none; }
+        .object-bar-item:hover { background: var(--accent-soft); }
+        .object-bar-item:hover::after { content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+        .object-bar-label { font-size: 9px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+        .object-bar-value { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 500; color: var(--text-primary); letter-spacing: 1px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header-label { font-family: 'Oswald', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 8px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+        .section-header h2 { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 5vw, 56px); font-weight: 400; font-style: italic; line-height: 1.1; margin-bottom: 16px; }
+        .section-header p { font-size: 15px; font-weight: 300; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 100px; }
+        .why-card { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 32px 24px; text-align: center; transition: all 0.5s cubic-bezier(0.23,1,0.32,1); cursor: default; position: relative; overflow: hidden; }
+        .why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity 0.4s ease; }
+        .why-card:hover { transform: translateY(-8px); border-color: var(--border-hover); box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow); }
+        .why-card:hover::before { opacity: 1; }
+        .why-icon { font-size: 36px; margin-bottom: 16px; display: block; filter: grayscale(0.3); transition: all 0.4s ease; }
+        .why-card:hover .why-icon { filter: grayscale(0); transform: scale(1.1); }
+        .why-title { font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-primary); margin-bottom: 10px; }
+        .why-desc { font-size: 12px; font-weight: 400; color: var(--text-secondary); line-height: 1.6; }
+        .systems-section { margin-bottom: 100px; }
+        .systems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .system-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: all 0.4s ease; }
+        .system-card:hover { border-color: var(--border-hover); }
+        .system-header { padding: 24px 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.3s ease; position: relative; }
+        .system-header:hover { background: var(--accent-soft); }
+        .system-icon { font-size: 28px; flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); border-radius: 12px; transition: all 0.3s ease; }
+        .system-card:hover .system-icon { background: rgba(200,169,126,0.2); transform: scale(1.05); }
+        .system-title-wrap { flex: 1; }
+        .system-title { font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--text-primary); }
+        .system-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .system-toggle { font-size: 20px; color: var(--accent); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent-soft); }
+        .system-card.active .system-toggle { transform: rotate(45deg); background: var(--accent); color: var(--bg-deep); }
+        .system-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.23,1,0.32,1); }
+        .system-card.active .system-body { max-height: 400px; }
+        .system-content { padding: 0 20px 24px 84px; }
+        .system-content ul { list-style: none; }
+        .system-content li { padding: 6px 0; font-size: 12px; color: var(--text-secondary); position: relative; padding-left: 16px; line-height: 1.5; }
+        .system-content li::before { content: ''; position: absolute; left: 0; top: 12px; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; opacity: 0.6; }
+        .system-content li strong { color: var(--text-primary); font-weight: 600; }
+        .pricing-section { margin-bottom: 100px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; perspective: 1200px; }
+        .pricing-card { position: relative; background: var(--glass-strong); border: 1px solid var(--border); border-radius: 24px; padding: 40px 28px; backdrop-filter: blur(20px); transition: all 0.6s cubic-bezier(0.23,1,0.32,1); transform-style: preserve-3d; opacity: 0; transform: translateY(60px) rotateX(8deg); }
+        .pricing-card.revealed { opacity: 1; transform: translateY(0) rotateX(0); }
+        .pricing-card:hover { transform: translateY(-12px) rotateX(2deg) rotateY(-2deg); border-color: var(--border-hover); box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 80px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.05); }
+        .pricing-card::before { content: ''; position: absolute; inset: -1px; border-radius: 24px; background: linear-gradient(135deg, var(--accent) 0%, transparent 40%, transparent 60%, var(--accent) 100%); opacity: 0; transition: opacity 0.6s ease; z-index: -1; pointer-events: none; }
+        .pricing-card:hover::before { opacity: 0.25; }
+        .badge-recommended { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--accent), transparent); padding: 8px 36px; font-family: 'Oswald', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 6px; text-transform: uppercase; color: var(--bg-deep); border-radius: 0 0 12px 12px; white-space: nowrap; }
+        .tier-name { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 6px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+        .tier-title { font-family: 'Oswald', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; line-height: 1.1; }
+        .tier-title.base { color: var(--text-secondary); }
+        .tier-title.comfort { color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
+        .tier-title.premium { background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 50%, #fff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .price-wrapper { margin: 24px 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; }
+        .price-prefix { font-size: 11px; font-weight: 400; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .price-value { font-family: 'Oswald', sans-serif; font-size: clamp(32px, 3.5vw, 44px); font-weight: 700; letter-spacing: 2px; line-height: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+        .price-number { background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .price-currency { font-size: 20px; font-weight: 400; color: var(--text-secondary); }
+        .price-note { font-size: 10px; font-weight: 400; color: var(--text-muted); margin-top: 10px; letter-spacing: 1px; line-height: 1.5; }
+        .features-list { list-style: none; margin: 24px 0; }
+        .features-list li { padding: 8px 0; font-size: 12px; font-weight: 400; color: var(--text-secondary); line-height: 1.5; position: relative; padding-left: 20px; border-bottom: 1px solid rgba(255,255,255,0.03); transition: all 0.3s ease; }
+        .features-list li:last-child { border-bottom: none; }
+        .features-list li::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 5px; height: 5px; background: var(--accent); border-radius: 50%; opacity: 0.5; transition: all 0.3s ease; }
+        .pricing-card:hover .features-list li::before { opacity: 1; box-shadow: 0 0 6px var(--accent); }
+        .features-list li:hover { color: var(--text-primary); padding-left: 24px; }
+        .feature-highlight { color: var(--accent); font-weight: 500; }
+        .cta-button { display: block; width: 100%; padding: 16px; margin-top: 20px; background: transparent; border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden; text-decoration: none; text-align: center; }
+        .cta-button::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(200,169,126,0.15), transparent); transition: left 0.6s ease; }
+        .cta-button:hover::before { left: 100%; }
+        .cta-button:hover { border-color: var(--accent); background: rgba(200,169,126,0.06); box-shadow: 0 0 25px var(--accent-glow); letter-spacing: 4px; }
+        .pricing-card.comfort .cta-button { background: linear-gradient(135deg, var(--accent) 0%, #B8986E 100%); color: var(--bg-deep); border: none; font-weight: 700; }
+        .pricing-card.comfort .cta-button:hover { box-shadow: 0 10px 35px rgba(200,169,126,0.35); transform: scale(1.02); }
+        .comparison-section { margin-bottom: 100px; }
+        .comparison-table-wrapper { overflow-x: auto; border-radius: 20px; border: 1px solid var(--border); background: var(--glass-strong); backdrop-filter: blur(20px); }
+        .comparison-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .comparison-table th, .comparison-table td { padding: 18px 24px; text-align: center; border-bottom: 1px solid var(--border); font-size: 13px; }
+        .comparison-table th { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); background: rgba(255,255,255,0.02); position: sticky; top: 0; }
+        .comparison-table th:first-child { text-align: left; width: 35%; }
+        .comparison-table td:first-child { text-align: left; font-weight: 500; color: var(--text-secondary); }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+        .comparison-table .check { color: var(--accent); font-size: 18px; }
+        .comparison-table .cross { color: var(--text-muted); font-size: 18px; }
+        .comparison-table .tier-header-base { color: var(--text-secondary); }
+        .comparison-table .tier-header-comfort { color: var(--accent); }
+        .comparison-table .tier-header-premium { background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .timeline-section { margin-bottom: 100px; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--accent), transparent); transform: translateX(-50%); }
+        .timeline-item { position: relative; padding: 20px 0; width: 50%; opacity: 0; transform: translateX(-30px); transition: all 0.8s cubic-bezier(0.23,1,0.32,1); }
+        .timeline-item.revealed { opacity: 1; transform: translateX(0); }
+        .timeline-item:nth-child(even) { margin-left: 50%; transform: translateX(30px); }
+        .timeline-item:nth-child(even).revealed { transform: translateX(0); }
+        .timeline-dot { position: absolute; top: 28px; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; border: 3px solid var(--bg-deep); box-shadow: 0 0 15px var(--accent-glow); z-index: 2; }
+        .timeline-item:nth-child(odd) .timeline-dot { right: -6px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -6px; }
+        .timeline-content { padding: 0 40px; }
+        .timeline-phase { font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+        .timeline-title { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-primary); margin-bottom: 8px; }
+        .timeline-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .timeline-time { font-size: 11px; color: var(--text-muted); margin-top: 8px; letter-spacing: 1px; }
+        @media (max-width: 768px) { .timeline::before { left: 20px; } .timeline-item { width: 100%; margin-left: 0 !important; padding-left: 50px; } .timeline-item:nth-child(even) { margin-left: 0; } .timeline-dot { left: 14px !important; right: auto !important; } .timeline-content { padding: 0; } }
+        .terms-section { margin-bottom: 100px; }
+        .terms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .term-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .term-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.5s ease; }
+        .term-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+        .term-card:hover::after { width: 100%; }
+        .term-icon { font-size: 24px; margin-bottom: 12px; display: block; }
+        .term-title { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-primary); margin-bottom: 10px; }
+        .term-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+        .term-desc strong { color: var(--text-primary); font-weight: 600; }
+        .footer { text-align: center; padding: 80px 24px 60px; border-top: 1px solid var(--border); }
+        .footer-brand { font-family: 'Oswald', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: 5px; color: var(--accent); margin-bottom: 8px; }
+        .footer-sub { font-family: 'Instrument Serif', serif; font-size: 16px; font-style: italic; color: var(--text-secondary); margin-bottom: 32px; }
+        .footer-contacts { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 40px; }
+        .footer-contact { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: all 0.3s ease; position: relative; padding-bottom: 4px; }
+        .footer-contact::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s ease; }
+        .footer-contact:hover { color: var(--accent); }
+        .footer-contact:hover::after { width: 100%; }
+        .footer-disclaimer { font-size: 10px; color: var(--text-muted); line-height: 1.8; max-width: 700px; margin: 0 auto; letter-spacing: 0.5px; }
+        @keyframes fade-in-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 1024px) { .why-grid { grid-template-columns: repeat(2, 1fr); } .systems-grid { grid-template-columns: repeat(2, 1fr); } .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } .terms-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .section { padding: 60px 0; } .hero { min-height: auto; padding: 100px 20px 60px; } .object-bar { flex-direction: column; } .object-bar-item { border-right: none; border-bottom: 1px solid var(--border); } .object-bar-item:last-child { border-bottom: none; } .why-grid { grid-template-columns: 1fr; } .systems-grid { grid-template-columns: 1fr; } .terms-grid { grid-template-columns: 1fr; } .system-content { padding-left: 20px; } .footer-contacts { flex-direction: column; gap: 12px; } .comparison-table th, .comparison-table td { padding: 14px 16px; font-size: 12px; } }
+    
+/* ===== STICKY NAV ===== */
+.sticky-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 9997; background: var(--glass-strong); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.23,1,0.32,1); padding: 0 24px; }
+.sticky-nav.visible { transform: translateY(0); }
+.sticky-nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 56px; }
+.sticky-logo { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 4px; color: var(--accent); }
+.sticky-cta { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--bg-deep); background: linear-gradient(135deg, var(--accent) 0%, #B8986E 100%); padding: 8px 18px; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; }
+.sticky-cta:hover { box-shadow: 0 0 20px var(--accent-glow); transform: scale(1.05); }
+
+/* ===== SPOTLIGHT GLOW ===== */
+.spotlight-card { position: relative; overflow: hidden; }
+.spotlight-card::after { content: ''; position: absolute; top: var(--mouse-y, 50%); left: var(--mouse-x, 50%); width: 300px; height: 300px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 0; }
+.spotlight-card:hover::after { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+/* ===== DOT GRID OVERLAY ===== */
+.dot-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.015; background-image: radial-gradient(circle, var(--text-primary) 1px, transparent 1px); background-size: 40px 40px; }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top { position: fixed; bottom: 30px; left: 30px; z-index: 9998; width: 48px; height: 48px; background: var(--glass-strong); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transform: translateY(20px); transition: all 0.4s cubic-bezier(0.23,1,0.32,1); backdrop-filter: blur(10px); }
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+.back-to-top svg { width: 18px; height: 18px; stroke: var(--accent); stroke-width: 2; fill: none; }
+.back-to-top-progress { position: absolute; top: -3px; left: -3px; width: 54px; height: 54px; transform: rotate(-90deg); }
+.back-to-top-progress circle { fill: none; stroke: var(--border); stroke-width: 2; }
+.back-to-top-progress .progress-ring { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 157; stroke-dashoffset: 157; transition: stroke-dashoffset 0.1s linear; filter: drop-shadow(0 0 4px var(--accent-glow)); }
+
+/* ===== TIMELINE LINE DRAW ===== */
+.timeline::before { background: linear-gradient(to bottom, transparent 0%, var(--accent) 10%, var(--accent) 90%, transparent 100%); transform: translateX(-50%) scaleY(var(--timeline-progress, 0)); transform-origin: top; transition: transform 0.1s linear; }
+
+/* ===== COMPARISON ROW HIGHLIGHT ===== */
+.comparison-table tbody tr { transition: background 0.3s ease; }
+.comparison-table tbody tr:hover td { background: rgba(200,169,126,0.04); }
+.comparison-table tbody tr:hover td:first-child { color: var(--text-primary); }
+
+/* ===== MAGNETIC BUTTON ===== */
+.magnetic { position: relative; transition: transform 0.3s cubic-bezier(0.23,1,0.32,1); }
+
+/* ===== TEXT SCRAMBLE ===== */
+.scramble-text { font-family: 'Instrument Serif', serif; font-size: clamp(42px, 8vw, 90px); font-weight: 400; font-style: italic; line-height: 1.05; margin-bottom: 24px; min-height: 1.2em; }
+.scramble-text .accent-line { display: block; font-family: 'Oswald', sans-serif; font-style: normal; font-size: clamp(28px, 5vw, 56px); font-weight: 700; letter-spacing: 6px; text-transform: uppercase; margin-top: 12px; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) { .sticky-nav-inner { height: 48px; } .sticky-logo { font-size: 14px; } }
+@media (max-width: 480px) { }
+
+    </style>
+</head>
+<body>
+<nav class="sticky-nav" id="stickyNav">
+    <div class="sticky-nav-inner">
+        <div class="sticky-logo">YmTexHome</div>
+        <a href="https://t.me/YmTexHome" target="_blank" class="sticky-cta">Написать в Telegram</a>
+    </div>
+</nav>
+
+    <div class="noise-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="dot-grid"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    <a href="#" class="pdf-button" onclick="alert('Сохраните страницу как PDF через Ctrl+P'); return false;">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Скачать PDF
+    </a>
+    <div class="container">
+        <section class="hero">
+            <div class="hero-label">Коммерческое предложение</div>
+            <h1 class="scramble-text" id="heroScramble"></h1>
+            <p class="hero-subtitle">Полная интеграция систем автоматизации для комфорта, безопасности и энергоэффективности вашего пространства.</p>
+            <div class="hero-scroll"><div class="hero-scroll-line"></div><div class="hero-scroll-text">Листайте вниз</div></div>
+        </section>
+        <div class="object-bar">
+            <div class="object-bar-item"><div class="object-bar-label">Объект</div><div class="object-bar-value">Жилой дом / Квартира</div></div>
+            <div class="object-bar-item"><div class="object-bar-label">Площадь</div><div class="object-bar-value">150 м²</div></div>
+            <div class="object-bar-item"><div class="object-bar-label">Регион</div><div class="object-bar-value">Истра, Красногорск</div></div>
+            <div class="object-bar-item"><div class="object-bar-label">Исполнитель</div><div class="object-bar-value">Самозанятый</div></div>
+        </div>
+
+        <section class="section section-reveal">
+            <div class="section-header">
+                <div class="section-header-label">Преимущества</div>
+                <h2>Почему Loxone</h2>
+                <p>Единая экосистема, которая объединяет все системы дома в одном интерфейсе без облачных зависимостей.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card spotlight-card"><span class="why-icon">🏠</span><div class="why-title">Единый центр</div><div class="why-desc">Все системы — свет, климат, безопасность, аудио — управляются из одного приложения без сторонних облаков.</div></div>
+                <div class="why-card spotlight-card"><span class="why-icon">⚡</span><div class="why-title">Энергоэффективность</div><div class="why-desc">Умное управление отоплением, освещением и вентиляцией снижает расходы на коммуналку до 40%.</div></div>
+                <div class="why-card spotlight-card"><span class="why-icon">🔒</span><div class="why-title">Приватность</div><div class="why-desc">Все данные хранятся локально в вашем доме. Никаких облачных сервисов, никаких утечек.</div></div>
+                <div class="why-card spotlight-card"><span class="why-icon">🔧</span><div class="why-title">Надёжность</div><div class="why-desc">Система работает даже при отключении интернета. Проводная шина Tree — стабильность на десятилетия.</div></div>
+            </div>
+       
+
+        
+ </section>
+        <section class="section section-reveal systems-section">
+            <div class="section-header">
+                <div class="section-header-label">Комплектация</div>
+                <h2>Системы автоматизации</h2>
+                <p>Каждая система — кликабельная. Нажмите, чтобы увидеть, что входит в комплектацию.</p>
+            </div>
+            <div class="systems-grid">
+                <div class="system-card"><div class="system-header" onclick="toggleSystem(this)"><div class="system-icon">💡</div><div class="system-title-wrap"><div class="system-title">Освещение</div><div class="system-subtitle">Умный свет по всему дому</div></div><div class="system-toggle">+</div></div><div class="system-body"><div class="system-content"><ul><li><strong>Touch Surface</strong> — сенсорные панели управления</li><li><strong>LED Spot RGBW</strong> — регулируемые светильники</li><li><strong>Lighting Controller</strong> — центральный блок управления</li><li>Сценарии: "Доброе утро", "Ужин", "Кино", "Ночь"</li><li>Автоматическое отключение при отсутствии</li><li>Диммирование по времени суток</li></ul></div></div></div>
+                <div class="system-card"><div class="system-header" onclick="toggleSystem(this)"><div class="system-icon">🌡️</div><div class="system-title-wrap"><div class="system-title">Климат</div><div class="system-subtitle">Отопление, охлаждение, вентиляция</div></div><div class="system-toggle">+</div></div><div class="system-body"><div class="system-content"><ul><li><strong>Intelligent Room Controller</strong> — климат-контроль</li><li><strong>Air Base Extension</strong> — интеграция кондиционеров</li><li><strong>Valve Actuator Air</strong> — управление тёплыми полами</li><li>Автоматический расчёт комфортной температуры</li><li>Учёт влажности, CO₂, погоды на улице</li><li>Экономия до 30% на отоплении</li></ul></div></div></div>
+                <div class="system-card"><div class="system-header" onclick="toggleSystem(this)"><div class="system-icon">🔥</div><div class="system-title-wrap"><div class="system-title">Тёплые полы</div><div class="system-subtitle">Зональное управление</div></div><div class="system-toggle">+</div></div><div class="system-body"><div class="system-content"><ul><li><strong>Valve Actuator Air</strong> — приводы для коллекторов</li><li><strong>Temperature Sensor Air</strong> — датчики температуры</li><li>Индивидуальное управление по комнатам</li><li>Расписание работы по дням недели</li><li>Антиобледенительный режим</li><li>Интеграция с общим климат-контролем</li></ul></div></div></div>
+                <div class="system-card"><div class="system-header" onclick="toggleSystem(this)"><div class="system-icon">🛡️</div><div class="system-title-wrap"><div class="system-title">Безопасность</div><div class="system-subtitle">Охрана, видео, датчики</div></div><div class="system-toggle">+</div></div><div class="system-body"><div class="system-content"><ul><li><strong>Intercom</strong> — видеодомофон</li><li><strong>Alarm System</strong> — охранная сигнализация</li><li><strong>Water Sensor Air</strong> — датчики протечки</li><li><strong>Smoke Detector Air</strong> — датчики дыма</li><li>Мгновенные уведомления на телефон</li><li>Автоматическое отключение воды при протечке</li></ul></div></div></div>
+                <div class="system-card"><div class="system-header" onclick="toggleSystem(this)"><div class="system-icon">🎵</div><div class="system-title-wrap"><div class="system-title">Мультирум</div><div class="system-subtitle">Аудио по всему дому</div></div><div class="system-toggle">+</div></div><div class="system-body"><div class="system-content"><ul><li><strong>Audioserver</strong> — центральный сервер</li><li><strong>Speaker</strong> — встраиваемые колонки</li><li>Разная музыка в каждой комнате</li><li>Интеграция Spotify, AirPlay, Bluetooth</li><li>Автоматическое включение по сценариям</li><li>Голосовое управление через Алису</li></ul></div></div></div>
+                <div class="system-card"><div class="system-header" onclick="toggleSystem(this)"><div class="system-icon">🪟</div><div class="system-title-wrap"><div class="system-title">Шторы и жалюзи</div><div class="system-subtitle">Автоматическое управление</div></div><div class="system-toggle">+</div></div><div class="system-body"><div class="system-content"><ul><li><strong>Shading Actuator</strong> — приводы для штор</li><li>Автоматическое закрытие при ярком солнце</li><li>Открытие штор по расписанию "Доброе утро"</li><li>Защита от перегрева летом</li><li>Имитация присутствия при отъезде</li><li>Ручное и автоматическое управление</li></ul></div></div></div>
+            </div>
+        </section>
+        
+        <section class="section section-reveal pricing-section">
+            <div class="section-header">
+                <div class="section-header-label">Тарифы</div>
+                <h2>Уровни комплектации</h2>
+                <p>Выберите уровень, который соответствует вашим задачам. Каждый следующий включает предыдущий.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card spotlight-card" data-delay="0">
+                    <div class="tier-name">Уровень 01</div>
+                    <div class="tier-title base">База</div>
+                    <div class="price-wrapper">
+                        <div class="price-prefix">инвестиция в комфорт</div>
+                        <div class="price-value"><span class="price-number counting" data-target="1650000">0</span><span class="price-currency">₽</span></div>
+                        <div class="price-note">~ 11 000 ₽/м² квартира<br>~ 8 500 ₽/м² дом</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Умное освещение по зонам</li>
+                        <li>Климат-контроль (отопление / охлаждение)</li>
+                        <li>Управление шторами и жалюзи</li>
+                        <li>Датчики протечки и дыма</li>
+                        <li>Управление со смартфона</li>
+                        <li>Базовые сценарии ("Дома", "В гостях", "Ночь")</li>
+                        <li>Монтаж и пусконаладка</li>
+                        <li>Обучение работе с системой</li>
+                    </ul>
+                    <a href="https://t.me/YmTexHome" target="_blank" class="cta-button magnetic">Обсудить проект</a>
+                </div>
+                <div class="pricing-card comfort spotlight-card" data-delay="200">
+                    <div class="badge-recommended">★ Рекомендуем</div>
+                    <div class="tier-name">Уровень 02</div>
+                    <div class="tier-title comfort">Комфорт</div>
+                    <div class="price-wrapper">
+                        <div class="price-prefix">оптимальный баланс</div>
+                        <div class="price-value"><span class="price-number counting" data-target="2450000">0</span><span class="price-currency">₽</span></div>
+                        <div class="price-note">~ 16 300 ₽/м² квартира<br>~ 12 500 ₽/м² дом</div>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="feature-highlight">Всё из уровня БАЗА</span></li>
+                        <li>Мультирум-аудио по всему дому</li>
+                        <li>Расширенные сценарии жизни</li>
+                        <li>Интеграция бытовой техники</li>
+                        <li>Голосовое управление (Алиса / Siri)</li>
+                        <li>Энергомониторинг и аналитика</li>
+                        <li>Удалённая диагностика</li>
+                        <li>Гарантийное обслуживание 1 год</li>
+                    </ul>
+                    <a href="https://t.me/YmTexHome" target="_blank" class="cta-button magnetic">Выбрать Комфорт</a>
+                </div>
+                <div class="pricing-card premium spotlight-card" data-delay="400">
+                    <div class="tier-name">Уровень 03</div>
+                    <div class="tier-title premium">Премиум</div>
+                    <div class="price-wrapper">
+                        <div class="price-prefix">безграничные возможности</div>
+                        <div class="price-value"><span class="price-number counting" data-target="3900000">0</span><span class="price-currency">₽</span></div>
+                        <div class="price-note">~ 26 000 ₽/м² квартира<br>~ 20 000 ₽/м² дом</div>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="feature-highlight">Всё из уровня КОМФОРТ</span></li>
+                        <li>Охранная сигнализация и видеонаблюдение</li>
+                        <li>Домашний кинотеатр с автоматизацией</li>
+                        <li>Винный шкаф с климат-контролем</li>
+                        <li>Персональные сценарии под заказ</li>
+                        <li>Интеграция с лифтом и воротами</li>
+                        <li>Система "умного" полива</li>
+                        <li>Бассейн / SPA-зона (автоматика)</li>
+                        <li>Выездной сервис-инженер</li>
+                        <li>Приоритетная поддержка 24/7</li>
+                        <li>Гарантийное обслуживание 1 год</li>
+                    </ul>
+                    <a href="https://t.me/YmTexHome" target="_blank" class="cta-button magnetic">Запросить Премиум</a>
+                </div>
+            </div>
+        </section>
+<section class="section section-reveal comparison-section">
+            <div class="section-header">
+                <div class="section-header-label">Сравнение</div>
+                <h2>Что входит в каждый уровень</h2>
+                <p>Одним взглядом — разница между БАЗА, КОМФОРТ и ПРЕМИУМ.</p>
+            </div>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead><tr><th>Система / Функция</th><th class="tier-header-base">БАЗА</th><th class="tier-header-comfort">КОМФОРТ ★</th><th class="tier-header-premium">ПРЕМИУМ</th></tr></thead>
+                    <tbody>
+                        <tr><td>Умное освещение</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Климат-контроль</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Тёплые полы</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Шторы и жалюзи</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Датчики протечки / дыма</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Управление со смартфона</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Мультирум-аудио</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Голосовое управление</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Энергомониторинг</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td>Охрана и видео</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>Домашний кинотеатр</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>Винный шкаф (климат)</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>"Умный" полив</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>Бассейн / SPA-зона</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>Выездной сервис-инженер</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>Поддержка 24/7</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+                        <tr><td>Гарантия</td><td>1 год</td><td>1 год</td><td>1 год</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="section section-reveal timeline-section">
+            <div class="section-header">
+                <div class="section-header-label">Процесс</div>
+                <h2>Как мы работаем</h2>
+                <p>От первой встречи до запуска системы — чёткий план с прозрачными сроками.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Этап 01</div>
+                        <div class="timeline-title">Встреча и обмер</div>
+                        <div class="timeline-desc">Выезд на объект, обсуждение задач, замеры, фотофиксация. Формируем техническое задание.</div>
+                        <div class="timeline-time">1–2 дня</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Этап 02</div>
+                        <div class="timeline-title">Проектирование</div>
+                        <div class="timeline-desc">Разработка схем электрики, расстановка оборудования, согласование КП. Подготовка документации.</div>
+                        <div class="timeline-time">30–45 дней</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Этап 03</div>
+                        <div class="timeline-title">Черновой монтаж</div>
+                        <div class="timeline-desc">Прокладка кабелей, установка щитов, монтаж датчиков и исполнительных механизмов. Скрытая часть работ.</div>
+                        <div class="timeline-time">60–90 дней</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Этап 04</div>
+                        <div class="timeline-title">Пусконаладка</div>
+                        <div class="timeline-desc">Программирование логики, настройка сценариев, тестирование всех систем. Обучение заказчика.</div>
+                        <div class="timeline-time">7–14 дней</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Этап 05</div>
+                        <div class="timeline-title">Гарантия и поддержка</div>
+                        <div class="timeline-desc">Гарантийное обслуживание, удалённая диагностика, выезд при необходимости. Постгарантийное обслуживание — по договорённости.</div>
+                        <div class="timeline-time">1–3 года</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section section-reveal terms-section">
+            <div class="section-header">
+                <div class="section-header-label">Условия</div>
+                <h2>Сотрудничество</h2>
+                <p>Прозрачные условия без скрытых платежей. Каждый этап — под контролем.</p>
+            </div>
+            <div class="terms-grid">
+                <div class="term-card spotlight-card"><span class="term-icon">💳</span><div class="term-title">Оплата оборудования</div><div class="term-desc"><strong>100% предоплата</strong> по фиксированному курсу на момент заказа. Курс евро фиксируется в договоре — никаких сюрпризов.</div></div>
+                <div class="term-card spotlight-card"><span class="term-icon">🔨</span><div class="term-title">Оплата работ</div><div class="term-desc">Поэтапно: <strong>50% аванс</strong> + <strong>50% по факту</strong> выполнения. Этапы: проектирование, черновой монтаж, пусконаладка.</div></div>
+                <div class="term-card spotlight-card"><span class="term-icon">📏</span><div class="term-title">Минимальный заказ</div><div class="term-desc"><strong>650 000 ₽</strong>. Стоимость рассчитана для объекта площадью от 150 м². Меньше — индивидуальный расчёт.</div></div>
+                <div class="term-card spotlight-card"><span class="term-icon">⏱️</span><div class="term-title">Сроки реализации</div><div class="term-desc"><strong>Проектирование:</strong> 30–45 дней.<br><strong>Монтаж:</strong> 60–90 дней.<br><strong>Пусконаладка:</strong> 7–14 дней.</div></div>
+                <div class="term-card spotlight-card"><span class="term-icon">📍</span><div class="term-title">Зона работы</div><div class="term-desc"><strong>Истра, Красногорск</strong> и прилегающие районы Московской области. Выезд в радиусе 30 км — бесплатно.</div></div>
+                <div class="term-card spotlight-card"><span class="term-icon">🛡️</span><div class="term-title">Гарантия</div><div class="term-desc"><strong>2 года</strong> на оборудование и работы (Комфорт). <strong>3 года</strong> для Премиум. Постгарантийное обслуживание — по договорённости.</div></div>
+            </div>
+        </section>
+        <footer class="footer section-reveal">
+            <div class="footer-brand">YmTexHome</div>
+            <div class="footer-sub">Интегратор Loxone Premium</div>
+            <div class="footer-contacts">
+                <a href="tel:+79032699419" class="footer-contact">+7 (903) 269-94-19</a>
+                <a href="https://t.me/YmTexHome" class="footer-contact" target="_blank">t.me/YmTexHome</a>
+                <a href="https://vk.ru/club172806497" class="footer-contact" target="_blank">vk.ru/club172806497</a>
+                <a href="mailto:brovko.nikolai@mail.ru" class="footer-contact">brovko.nikolai@mail.ru</a>
+            </div>
+            <div class="footer-disclaimer">Данное коммерческое предложение носит информационный характер и не является публичной офертой (ст. 437 ГК РФ). Окончательная стоимость определяется после обмера объекта и согласования технического задания. Цены указаны с учётом оборудования Loxone, монтажных материалов и работ. Курс евро фиксируется на момент подписания договора.</div>
+        </footer>
+    </div>
+    <script>
+// ===== TEXT SCRAMBLE =====
+class TextScramble {
+    constructor(el) {
+        this.el = el;
+        this.chars = '!<>-_\/[]{}—=+*^?#________';
+        this.update = this.update.bind(this);
+    }
+    setText(newText) {
+        const oldText = this.el.innerText;
+        const length = Math.max(oldText.length, newText.length);
+        const promise = new Promise((resolve) => this.resolve = resolve);
+        this.queue = [];
+        for (let i = 0; i < length; i++) {
+            const from = oldText[i] || '';
+            const to = newText[i] || '';
+            const start = Math.floor(Math.random() * 40);
+            const end = start + Math.floor(Math.random() * 40);
+            this.queue.push({ from, to, start, end });
+        }
+        cancelAnimationFrame(this.frameRequest);
+        this.frame = 0;
+        this.update();
+        return promise;
+    }
+    update() {
+        let output = '';
+        let complete = 0;
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+            let { from, to, start, end, char } = this.queue[i];
+            if (this.frame >= end) {
+                complete++;
+                output += to;
+            } else if (this.frame >= start) {
+                if (!char || Math.random() < 0.28) {
+                    char = this.randomChar();
+                    this.queue[i].char = char;
+                }
+                output += `<span style="color:var(--accent);opacity:0.6">${char}</span>`;
+            } else {
+                output += from;
+            }
+        }
+        this.el.innerHTML = output;
+        if (complete === this.queue.length) {
+            this.resolve();
+        } else {
+            this.frameRequest = requestAnimationFrame(this.update);
+            this.frame++;
+        }
+    }
+    randomChar() {
+        return this.chars[Math.floor(Math.random() * this.chars.length)];
+    }
+}
+
+// Запускаем scramble на hero
+const heroScramble = document.getElementById('heroScramble');
+if (heroScramble) {
+    const fx = new TextScramble(heroScramble);
+    setTimeout(() => {
+        fx.setText('Ваш дом.\nВаши правила.');
+        setTimeout(() => {
+            heroScramble.innerHTML = 'Ваш дом.<br>Ваши правила.<span class="accent-line">Loxone Premium</span>';
+        }, 2200);
+    }, 800);
+}
+
+// ===== PARTICLES =====
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 15 + 12) + 's';
+    p.style.animationDelay = Math.random() * 12 + 's';
+    p.style.width = p.style.height = (Math.random() * 2 + 1) + 'px';
+    particlesContainer.appendChild(p);
+}
+
+// ===== SCROLL PROGRESS =====
+const scrollProgress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    scrollProgress.style.width = pct + '%';
+
+    // Back to top progress ring
+    const progressRing = document.querySelector('.progress-ring');
+    if (progressRing) {
+        const circumference = 2 * Math.PI * 25;
+        const offset = circumference - (pct / 100) * circumference;
+        progressRing.style.strokeDashoffset = offset;
+    }
+});
+
+// ===== STICKY NAV =====
+const stickyNav = document.getElementById('stickyNav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 100) {
+        stickyNav.classList.add('visible');
+    } else {
+        stickyNav.classList.remove('visible');
+    }
+    lastScroll = currentScroll;
+});
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 600) {
+        backToTop.classList.add('visible');
+    } else {
+        backToTop.classList.remove('visible');
+    }
+});
+
+// ===== REVEAL OBSERVER =====
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const delay = entry.target.dataset.delay || 0;
+            setTimeout(() => {
+                entry.target.classList.add('revealed');
+                const counters = entry.target.querySelectorAll('.counting');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.dataset.target);
+                    const suffix = counter.nextElementSibling && counter.nextElementSibling.classList.contains('stat-suffix') ? counter.nextElementSibling.innerText : '';
+                    animateValue(counter, 0, target, 2000, suffix);
+                });
+            }, delay);
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.section-reveal, .pricing-card, .timeline-item, .stat-item').forEach(el => {
+    revealObserver.observe(el);
+});
+
+function animateValue(obj, start, end, duration, suffix = '') {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = Math.floor(easeProgress * (end - start) + start);
+        obj.innerHTML = current.toLocaleString('ru-RU');
+        if (progress < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+}
+
+// ===== SPOTLIGHT GLOW =====
+document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mouse-x', x + '%');
+        card.style.setProperty('--mouse-y', y + '%');
+    });
+});
+
+// ===== MAGNETIC BUTTONS =====
+document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+    });
+});
+
+// ===== TIMELINE LINE DRAW =====
+const timeline = document.querySelector('.timeline');
+const timelineLine = timeline ? timeline.querySelector('::before') : null;
+// Используем CSS custom property для анимации линии
+const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            window.addEventListener('scroll', updateTimelineLine);
+            updateTimelineLine();
+        }
+    });
+}, { threshold: 0 });
+
+if (timeline) timelineObserver.observe(timeline);
+
+function updateTimelineLine() {
+    if (!timeline) return;
+    const rect = timeline.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+    const progress = Math.max(0, Math.min(1, (windowHeight - rect.top) / (rect.height + windowHeight * 0.5)));
+    timeline.style.setProperty('--timeline-progress', progress);
+}
+
+// ===== SYSTEM ACCORDION =====
+function toggleSystem(header) {
+    const card = header.closest('.system-card');
+    const wasActive = card.classList.contains('active');
+    document.querySelectorAll('.system-card').forEach(c => c.classList.remove('active'));
+    if (!wasActive) card.classList.add('active');
+}
+
+// ===== 3D TILT PRICING CARDS =====
+document.querySelectorAll('.pricing-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 25;
+        const rotateY = (centerX - x) / 25;
+        card.style.transform = `translateY(-12px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { 
+        card.style.transform = ''; 
+    });
+});
+
+// ===== RIPPLE EFFECT =====
+document.querySelectorAll('.cta-button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.style.cssText = `position: absolute; border-radius: 50%; background: rgba(200,169,126,0.3); transform: scale(0); animation: ripple 0.5s linear; pointer-events: none;`;
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 500);
+    });
+});
+
+const rippleStyle = document.createElement('style');
+rippleStyle.textContent = `@keyframes ripple { to { transform: scale(4); opacity: 0; } }`;
+document.head.appendChild(rippleStyle);
+
+// ===== GLOW ORBS PARALLAX =====
+let ticking = false;
+window.addEventListener('scroll', () => {
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.glow-orb').forEach((orb, i) => {
+                const speed = 0.08 + (i * 0.04);
+                orb.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+            ticking = false;
+        });
+        ticking = true;
+    }
+});
+</script>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg class="back-to-top-progress" viewBox="0 0 54 54">
+        <circle cx="27" cy="27" r="25"/>
+        <circle class="progress-ring" cx="27" cy="27" r="25"/>
+    </svg>
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+</body>
+</html>
